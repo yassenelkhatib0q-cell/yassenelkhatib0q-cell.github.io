@@ -574,7 +574,7 @@
 <div id="track" style="height: 795.833cqh"><div id="stage"><div id="reel" style="position: relative;">
 
   <!-- POSTER -->
-  <section class="panel poster id="main" style="">
+  <section class="panel poster" id="main" style="">
     <div class="stamp" data-edit="div · متاحللعمل الآن" data-edit-id="div-·-متاحللعمل-الآن" style="translate: -77.396cqw -6.852cqh; letter-spacing: -0.1em; font-size: clamp(12px, 1.198cqw, 31px); transform: rotate(-16deg); font-family: Panorama" contenteditable="false">هذا الموقع من تصميمي بالكامل</div>
     <div class="poster-right">
       <h1 class="hero-name">
@@ -720,7 +720,11 @@
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   window.scrollBy({ top:-360, behavior:'smooth' });
   });
   window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', () => {
+    const p = maxX > 0 ? targetX / maxX : 0;   // where the visitor is, before the sizes change
+    layout();
+    if (!isMobile()) { window.scrollTo(0, p * maxX * currentScale); onScroll(); }
+  });
   window.addEventListener('load', layout);
   layout();
 

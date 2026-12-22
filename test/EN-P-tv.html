@@ -590,7 +590,7 @@
 <div id="track" style="height: 795.833cqh"><div id="stage"><div id="reel" style="position: relative;">
 
   <!-- POSTER -->
-  <section class="panel poster id="main" style="" data-edit="section · Entirely desig" data-edit-id="section-·-entirely-desig">
+  <section class="panel poster" id="main" style="" data-edit="section · Entirely desig" data-edit-id="section-·-entirely-desig">
     <div class="stamp" data-edit="div · متاحللعمل الآن" data-edit-id="div-·-متاحللعمل-الآن" contenteditable="false">Entirely designed by me</div>
     <div class="poster-right" data-edit="div · Yassen" data-edit-id="div-·-yassen-">
       <h1 class="hero-name" data-edit="h1 · Yassen" data-edit-id="h1-·-yassen-">
@@ -751,7 +751,11 @@
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   window.scrollBy({ top:-360, behavior:'smooth' });
   });
   window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', () => {
+    const p = maxX > 0 ? targetX / maxX : 0;   // where the visitor is, before the sizes change
+    layout();
+    if (!isMobile()) { window.scrollTo(0, p * maxX * currentScale); onScroll(); }
+  });
   window.addEventListener('load', layout);
   layout();
 
