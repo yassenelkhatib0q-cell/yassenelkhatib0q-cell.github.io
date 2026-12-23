@@ -1025,10 +1025,15 @@ function setLanguage(lang) {
       if (window._crtMesh && window._crtMesh.material) {
         // Reassign .map — shader program unchanged (material was created WITH a map at boot),
         // so we MUST NOT set material.needsUpdate = true (forces shader recompile, 10-50ms freeze).
-        window._crtMesh.material.map = videoCRTTex;
+        const v = videoCRT, tex = videoCRTTex;
+        const show = () => {
+          if (videoCRT !== v) return;   // switched back meanwhile
+          window._crtMesh.material.map = tex;
+          try { prev && prev.pause(); } catch (e) {}
+        };
+        if (v.readyState >= 2) show(); else v.addEventListener('loadeddata', show, { once: true });
       }
       try { videoCRT.play().catch(()=>{}); } catch (e) {}
-      try { prev && prev.pause(); } catch (e) {}
     }
   }
   // RADIO LANGUAGE SWAP: each UI language has its own playlist now.
