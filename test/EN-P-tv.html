@@ -487,6 +487,124 @@
   img.retro.cut{ filter:drop-shadow(0 .4cqw .6cqw rgba(26,21,16,.4)) sepia(.12); }
   #work .logo-tile[data-exp^="x"]{ z-index:210; }
   @media(max-width:767px){ img.retro{ display:none; } }
+
+  /* stamp: three tidy centred lines */
+  .stamp{ display:flex !important; flex-direction:column; align-items:center; justify-content:center; text-align:center; direction:ltr; padding:0 !important; }
+  .stamp > *{ display:none !important; }
+  .stamp::before{ content:"ENTIRELY\A DESIGNED\A BY ME" !important; position:static !important; white-space:pre; font-family:'Fraunces',serif; font-weight:900; font-size:.82cqw !important; line-height:1.45 !important; letter-spacing:.09em; color:var(--paper); opacity:1 !important; }
+  .stamp::after{ content:""; position:absolute; inset:.35cqw; border:1px dashed var(--paper); border-radius:50%; opacity:.7; }
+  @media (min-width:769px){
+    #modal .m-left, #modal.lay-jade .m-left{ gap:2.4cqh !important; }
+    #modal h3{ margin:0 !important; line-height:1.35 !important; }
+    body > .logo-tile{ overflow:hidden; }
+    body > .logo-tile img{ width:100% !important; height:100% !important; object-fit:contain; object-position:left center; }
+    #modal #m-logoslot, #modal.lay-jade #m-logoslot{ margin-bottom:2.5cqh !important; }
+  }
+  .stamp{ font-size:0 !important; }
+  /* every picture is printed INTO the paper: multiply + one grain veil above them, under the other overlays */
+  img.retro{ mix-blend-mode:multiply; }
+  @media (min-width:769px){
+    #reel::after{ content:""; position:absolute; top:0; bottom:0; left:0; width:500cqw; z-index:101; pointer-events:none; mix-blend-mode:multiply; opacity:.5;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='.9' intercept='.42'/><feFuncG type='linear' slope='.9' intercept='.42'/><feFuncB type='linear' slope='.9' intercept='.42'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23v)'/></svg>"); background-size:8.333cqw 8.333cqw; }
+  }
+/* two more logos */
+  @media(min-width:769px){
+    #work .logos2{ position:absolute; top:31cqw; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:9cqw; direction:ltr; mix-blend-mode:multiply; }
+    #work .logos2 .logo-tile{ width:15cqw; height:8.6cqw; }
+    #work .logos2 .logo-tile img{ width:100%; height:100%; object-fit:contain; }
+    #work .logos2 .logo-tile[data-exp="truted"]{ width:17cqw; }
+    /* text in the centre, five panels around it: 2 left, 2 right, 1 under. --u = 1% of a 16:9 stage that always fits */
+    #modal.lay-three .box{ --u:min(1cqw,1.7778cqh); display:block !important; padding:0 !important; }
+    #modal.lay-three .m-right{ position:absolute !important; inset:0 !important; display:block !important; border:none !important; background:none !important; overflow:visible !important; }
+    #modal.lay-three .m-right::after{ display:none !important; }
+    #modal.lay-three .m-three{ position:absolute; left:50%; top:50%; width:0; height:0; }
+    #modal.lay-three .m-three .m-video{ position:absolute !important; inset:auto; display:block !important; width:calc(15.4*var(--u)); height:calc(27.4*var(--u)); border:3px solid var(--ink); background:#1a1510; overflow:hidden; box-shadow:0 calc(.5*var(--u)) calc(1.4*var(--u)) rgba(26,21,16,.28); }
+    #modal.lay-three .m-three .m-video:nth-child(1){ left:calc(-47.6*var(--u)); top:calc(-10.2*var(--u)); }
+    #modal.lay-three .m-three .m-video:nth-child(2){ left:calc(-31.2*var(--u)); top:calc(-18.6*var(--u)); }
+    #modal.lay-three .m-three .m-video:nth-child(3){ left:calc(15.8*var(--u)); top:calc(-18.6*var(--u)); }
+    #modal.lay-three .m-three .m-video:nth-child(4){ left:calc(32.2*var(--u)); top:calc(-10.2*var(--u)); }
+    #modal.lay-three .m-three .m-video:nth-child(5){ left:calc(-13.2*var(--u)); top:calc(.6*var(--u)); width:calc(26.4*var(--u)); height:calc(21.2*var(--u)); }
+    #modal.lay-three .m-three .m-video video{ width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; object-fit:cover !important; }
+    #modal.lay-three .m-left{ position:absolute !important; left:50% !important; top:50% !important; width:calc(28*var(--u)) !important; height:calc(24.6*var(--u)); margin:calc(-25.4*var(--u)) 0 0 calc(-14*var(--u)) !important; padding:0 !important; max-height:none !important; display:flex !important; flex-direction:column; align-items:center !important; justify-content:center !important; gap:calc(.9*var(--u)) !important; overflow:visible !important; }
+    #modal.lay-three #m-logoslot{ width:calc(15*var(--u)) !important; height:calc(6.2*var(--u)) !important; margin:0 !important; transform:none !important; }
+    #modal.lay-three .m-desc, #modal.lay-three .m-desc *{ text-align:center !important; }
+    #modal.lay-three .m-desc h3{ font-size:calc(1.9*var(--u)) !important; line-height:1.35 !important; white-space:nowrap; margin:0 0 calc(.7*var(--u)) !important; }
+    #modal.lay-three .m-story{ font-size:calc(1.42*var(--u)) !important; line-height:1.75 !important; max-width:none !important; margin:0 !important; }
+    body > .logo-tile[data-exp="truted"] img, body > .logo-tile[data-exp="allthings"] img{ width:100% !important; height:100% !important; object-fit:contain !important; object-position:center !important; }
+    #modal.lay-three .m-tags{ display:flex; justify-content:center; gap:calc(.55*var(--u)); margin-top:calc(.8*var(--u)); direction:ltr; }
+    #modal.lay-three .m-tags b{ font:600 calc(1.05*var(--u))/1 'Inter','Segoe UI',Arial,sans-serif !important; letter-spacing:0; word-spacing:0; white-space:nowrap; color:#f0e2c6; background:#8f2f28; border-radius:calc(.3*var(--u)); padding:calc(.5*var(--u)) calc(.75*var(--u)); }
+    /* four panels only (no middle one): bigger panels, text in the middle of the screen */
+    #modal.lay-four .m-three .m-video{ width:calc(17*var(--u)); height:calc(30.2*var(--u)); }
+    #modal.lay-four .m-three .m-video:nth-child(1){ left:calc(-48.6*var(--u)); top:calc(-11.4*var(--u)); }
+    #modal.lay-four .m-three .m-video:nth-child(2){ left:calc(-30.8*var(--u)); top:calc(-20*var(--u)); }
+    #modal.lay-four .m-three .m-video:nth-child(3){ left:calc(13.8*var(--u)); top:calc(-20*var(--u)); }
+    #modal.lay-four .m-three .m-video:nth-child(4){ left:calc(31.6*var(--u)); top:calc(-11.4*var(--u)); }
+    #modal.lay-four .m-left{ width:calc(26*var(--u)) !important; height:calc(34*var(--u)); margin:calc(-17*var(--u)) 0 0 calc(-13*var(--u)) !important; gap:calc(1.6*var(--u)) !important; }
+    #modal.lay-four #m-logoslot{ width:calc(20*var(--u)) !important; height:calc(9*var(--u)) !important; }
+    #modal.lay-four .m-story{ font-size:calc(1.55*var(--u)) !important; }
+    #modal.lay-four .m-tags{ flex-wrap:wrap; margin-top:calc(1.4*var(--u)); }
+    /* AI work should be seen: a light vintage tint, not the heavy brown one */
+    #modal.lay-three .m-video video{ filter:sepia(.3) saturate(1.1) contrast(1.05) !important; }
+    #modal.lay-three .m-video::after{ opacity:.12 !important; }
+    #work .exp-hint{ position:absolute !important; left:0 !important; right:0 !important; top:43cqw !important; bottom:auto !important; margin:0 !important; width:auto !important; translate:none !important; transform:none !important; text-align:center !important; scale:none !important; rotate:none !important; max-width:none !important; font-size:4.4cqw !important; }
+  }
+  @media(max-width:768px){ #work .logos2{ display:flex; justify-content:center; gap:20px; } }
+
+  @media(min-width:769px){
+    #skills .skills3{ position:absolute; left:0; right:0; top:42.4cqw; display:flex; justify-content:center; align-items:center; gap:6cqw; direction:ltr; mix-blend-mode:multiply; z-index:3; }
+    #skills .skills3 div{ display:flex; align-items:center; gap:1.2cqw; }
+    #skills .skills3 img{ height:5cqw; width:auto; opacity:.86; }
+    #skills .skills3 span{ font:700 2.9cqw/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:-.02em; color:#1a1510; opacity:.86; }
+  }
+
+  /* even logos */
+  @media(min-width:769px){
+    #work .logos, #work .logos2{ position:absolute; left:0; right:0; margin:0; max-width:none; width:auto; display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; translate:none; }
+    #work .logos2{ top:18.8cqw; height:9cqw; gap:9cqw; direction:inherit; }
+    #work .logos{ top:30.4cqw; height:9cqw; gap:3.6cqw; }
+    #work .logo-tile{ flex:0 0 auto; width:10cqw; height:7cqw; }
+    #work .logo-tile img{ width:100%; height:100%; object-fit:contain; transform:none !important; }
+    #work .logo-tile[data-exp="truted"]{ width:17cqw !important; height:3.18cqw !important; }
+    #work .logo-tile[data-exp="allthings"]{ width:11.2cqw !important; height:7.47cqw !important; }
+    #work .logo-tile[data-exp="alx"]{ width:10.2cqw !important; height:5.28cqw !important; }
+    #work .logo-tile[data-exp="enactus"]{ width:9.9cqw !important; height:7.07cqw !important; }
+    #work .logo-tile[data-exp="jade"]{ width:10.8cqw !important; height:6.67cqw !important; }
+    #work .logo-tile[data-exp="jad"]{ width:12.4cqw !important; height:3.96cqw !important; }
+    #work .logo-tile[data-exp="depi"]{ width:9.4cqw !important; height:8.08cqw !important; }
+    #skills .skills3{ top:41.8cqw; }
+    #skills .skills3 img{ height:5.8cqw; }
+    #skills .skills3 div{ transition:transform .25s ease; }
+    #skills .skills3 div:hover{ transform:scale(1.16) translateY(-0.417cqw); }
+  }
+  @media(min-width:769px){ #work .logos, #work .logos2{ direction:ltr; } }
+
+  /* frames */
+  .wm{ position:absolute; z-index:4; pointer-events:none; aspect-ratio:982/128; background:url('/test/assets/frames/yassen.png?v=5') center/contain no-repeat; filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)); }
+  .wm.c{ left:16%; width:68%; top:50%; transform:translateY(-50%); opacity:.42; }
+  .hole{ position:absolute; z-index:3; inset:var(--t) var(--e) var(--b) var(--l); pointer-events:none; overflow:hidden; }
+  .fm{ position:absolute; z-index:5; inset:0; width:100%; height:100%; max-width:none; display:block; pointer-events:none; filter:drop-shadow(0 5px 9px rgba(26,21,16,.45)); }
+  .jade .wm.c, .layout-landscape .popup-video-wrap .wm.c{ opacity:.24; }
+  .wm.t{ right:var(--ms,4%); top:var(--mt,2.5%); width:36%; opacity:.85; }
+  .wm.b{ left:var(--ms,4%); bottom:var(--mb,2.5%); width:36%; opacity:.85; }
+  @media(min-width:769px){
+    #modal .box{ --u:min(1cqw,1.7778cqh); }
+    #modal .m-right, #modal.lay-jade .m-right{ border:none !important; background:none !important; overflow:visible !important; }
+    #modal .m-video, #modal.lay-jade .m-video, #modal.lay-three .m-three .m-video{ box-sizing:border-box; overflow:visible; background:none; border:none; box-shadow:none; aspect-ratio:auto; }
+    #modal .m-video, #modal.lay-jade .m-video{ position:relative; display:block; }
+    #modal .m-video video, #modal.lay-jade .m-video video, #modal:not(.lay-three):not(.lay-jade) .m-video video, #modal.lay-three .m-three .m-video video{ position:absolute; left:var(--l); top:var(--t); width:calc(100% - var(--l) - var(--e)) !important; height:calc(100% - var(--t) - var(--b)) !important; max-width:none !important; max-height:none !important; aspect-ratio:auto; object-fit:cover; border:none; border-radius:0; display:block;  }
+    #modal:not(.lay-three):not(.lay-jade) .m-video{ height:min(91cqh, calc(46cqw/var(--r))); width:calc(min(91cqh, calc(46cqw/var(--r)))*var(--r)); }
+    #modal.lay-jade .m-video{ width:min(51cqw, calc(80cqh*var(--r))); height:calc(min(51cqw, calc(80cqh*var(--r)))/var(--r)); }
+    #modal.lay-three .box{ --w:min(calc((50cqw - 13.6*var(--u))/2), calc(22*var(--u))); }
+    #modal.lay-three .m-three .m-video{ width:var(--w) !important; height:calc(var(--w)/var(--r)) !important; }
+    #modal.lay-three .m-three .m-video:nth-child(1){ left:calc(-12.9*var(--u) - 2*var(--w)) !important; top:calc(var(--w)/-2/var(--r) - 1*var(--u)) !important; }
+    #modal.lay-three .m-three .m-video:nth-child(2){ left:calc(-12.2*var(--u) - var(--w)) !important; top:calc(var(--w)/-2/var(--r) - 1*var(--u)) !important; }
+    #modal.lay-three .m-three .m-video:nth-child(3){ left:calc(12.2*var(--u)) !important; top:calc(var(--w)/-2/var(--r) - 1*var(--u)) !important; }
+    #modal.lay-three .m-three .m-video:nth-child(4){ left:calc(12.9*var(--u) + var(--w)) !important; top:calc(var(--w)/-2/var(--r) - 1*var(--u)) !important; }
+#modal.lay-three.lay-four .m-desc h3{ font-size:calc(1.5*var(--u)) !important; } #modal.lay-four .m-left{ width:calc(22.4*var(--u)) !important; margin-left:calc(-11.2*var(--u)) !important; }
+    #modal.lay-three .m-tags{ gap:calc(0.45*var(--u)); } #modal.lay-three .m-tags b{ font-size:calc(0.93*var(--u)) !important; padding:calc(0.45*var(--u)) calc(0.6*var(--u)); }
+    
+    #modal .m-video::after, #modal.lay-three .m-video::after{ display:none !important; }
+  }
 </style>
 <style></style><style></style><style></style><style></style><style></style><style></style><style></style><style>
   /* WCAG: visible skip link for keyboard users */
@@ -563,6 +681,26 @@
      not <li>. The earlier .m-desc li rule never fired. Target the paragraph too. */
   body.mobile3d #modal .m-desc .m-story,
   body.mobile3d #modal .m-desc p { font-size: clamp(13px, 1.3cqw, 18px) !important; line-height: 1.5 !important; }
+
+  @media(min-width:769px){
+    #contact .rows{ width:auto !important; max-width:none !important; display:flex; justify-content:center; gap:2.4cqw; margin-top:3.6cqw; direction:ltr; position:relative; z-index:215 !important; }
+    /* the script letters sit off-centre inside their box: move the ink to the true middle, above the logos */
+    #contact .big{ position:relative; z-index:300; left:-1.72cqw; }
+    /* English posters above the washing grain; the two Arabic photos stay faint, he asked for that */
+    img.retro.card[src*="ad-drink-coke"], img.retro.card[src*="ad-have-pepsi"]{ z-index:400 !important; filter:sepia(.12) contrast(1.05) !important; }
+    #contact .rows .r{ display:block; border:0; padding:0; }
+    #contact .rows .r a{ display:block; border:0; }
+    #contact .rows .r a img{ width:8.4cqw; height:auto; display:block; opacity:.9; transition:transform .25s ease; }
+    #contact .rows .r a:hover img, #contact .rows .r a:focus-visible img{ transform:scale(1.16) translateY(-0.417cqw); }
+    #contact .rows .r a span{ display:none; }
+  }
+  @media(max-width:768px){
+    .contact-list, #contact .rows{ display:flex !important; flex-direction:row !important; justify-content:space-between; gap:10px !important; direction:ltr; }
+    .contact-list .r, #contact .rows .r{ display:block !important; flex:1 1 0; min-width:0; border:0 !important; padding:0 !important; }
+    .contact-list .r a, #contact .rows .r a{ display:flex; flex-direction:column; align-items:center; gap:8px; border:0; }
+    .contact-list .r a img, #contact .rows .r a img{ width:100%; max-width:64px; height:auto; }
+    .contact-list .r a span, #contact .rows .r a span{ font-size:12px !important; letter-spacing:0 !important; text-transform:none !important; color:var(--ink); }
+  }
 </style></head>
 <body>
 
@@ -650,15 +788,16 @@
     <div class="sec-head"><h2 class="t" data-edit="Title: Experience" data-edit-id="title:-experience" style="translate: -11.875cqw 3.796cqh; font-size: clamp(79px, 7.500cqw, 194px)">Experience</h2></div>
     <div class="logos" data-edit="div · ALX&nbsp;Arabia
    " data-edit-id="div-·-alx-arabia-" style="translate: 0px -1px">
-      <button class="logo-tile hasimg" data-exp="alx" style="translate: -39.010cqw 4.259cqh"><img src="assets/logos/alx.png" alt="ALX Arabia" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: ALX Arabia" data-edit-id="logo:-alx-arabia" style="filter: grayscale(1) sepia(0.55) brightness(0.386) contrast(1.518); transform: scale(1.19);" class=""><span class="logo-fallback">ALX&nbsp;Arabia</span></button>
-      <button class="logo-tile hasimg" data-exp="enactus" style="translate: 4.167cqw 4.167cqh"><img src="assets/logos/enactus.png" alt="Enactus" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: Enactus" data-edit-id="logo:-enactus" style="filter: grayscale(1) sepia(0.55) brightness(0.323) contrast(1.644); transform: scale(1.19);" class=""><span class="logo-fallback">Enactus</span></button>
-      <button class="logo-tile hasimg" data-exp="jade" style="translate: 1px 4.352cqh"><img src="assets/logos/jade.png" alt="Jade Textile" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: Jade Textile" data-edit-id="logo:-jade-textile" style="filter: grayscale(1) sepia(0.55) brightness(0.332) contrast(1.626); transform: scale(1.19);" class=""><span class="logo-fallback">Jade&nbsp;·&nbsp;Optara</span></button>
-      <button class="logo-tile hasimg" data-exp="jad" style="translate: 41.771cqw 4.259cqh"><img src="assets/logos/jad.png" alt="JAD" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: JAD" data-edit-id="logo:-jad" style="filter: grayscale(1) sepia(0.55) brightness(0.386) contrast(1.518); transform: scale(1.19);"><span class="logo-fallback">JAD</span></button>
-      <button class="logo-tile hasimg" data-exp="depi" style="translate: -7.969cqw 4.259cqh"><img src="assets/logos/depi.png" alt="DEPI" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: DEPI" data-edit-id="logo:-depi" style="filter: grayscale(1) sepia(0.55) brightness(0.332) contrast(1.626); transform: scale(1.33);" class=""><span class="logo-fallback">DEPI</span></button>
+      <button class="logo-tile hasimg" data-exp="alx"><img src="assets/logos/alx.png" alt="ALX Arabia" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: ALX Arabia" data-edit-id="logo:-alx-arabia" style="filter: grayscale(1) sepia(0.55) brightness(0.386) contrast(1.518); transform: scale(1.19);" class=""><span class="logo-fallback">ALX&nbsp;Arabia</span></button>
+      <button class="logo-tile hasimg" data-exp="enactus"><img src="assets/logos/enactus.png" alt="Enactus" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: Enactus" data-edit-id="logo:-enactus" style="filter: grayscale(1) sepia(0.55) brightness(0.323) contrast(1.644); transform: scale(1.19);" class=""><span class="logo-fallback">Enactus</span></button>
+      <button class="logo-tile hasimg" data-exp="jade"><img src="assets/logos/jade.png" alt="Jade Textile" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: Jade Textile" data-edit-id="logo:-jade-textile" style="filter: grayscale(1) sepia(0.55) brightness(0.332) contrast(1.626); transform: scale(1.19);" class=""><span class="logo-fallback">Jade&nbsp;·&nbsp;Optara</span></button>
+      <button class="logo-tile hasimg" data-exp="jad"><img src="assets/logos/jad.png" alt="JAD" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: JAD" data-edit-id="logo:-jad" style="filter: grayscale(1) sepia(0.55) brightness(0.386) contrast(1.518); transform: scale(1.19);"><span class="logo-fallback">JAD</span></button>
+      <button class="logo-tile hasimg" data-exp="depi"><img src="assets/logos/depi.png" alt="DEPI" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: DEPI" data-edit-id="logo:-depi" style="filter: grayscale(1) sepia(0.55) brightness(0.332) contrast(1.626); transform: scale(1.33);" class=""><span class="logo-fallback">DEPI</span></button>
     </div>
     <div class="exp-hint">Press a logo for more details</div>
 
-  <div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 230; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div></section>
+  <div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 230; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div><div class="logos2"><button class="logo-tile hasimg" data-exp="truted"><img src="assets/logos/truted.png" alt="TruTed"></button><button class="logo-tile hasimg" data-exp="allthings"><img src="assets/logos/allthings.svg" alt="AllThings+‎"></button></div>
+  </section>
 
   <!-- SKILLS (logos) -->
   <section class="panel skills sec" id="skills">
@@ -673,21 +812,29 @@
       <div class="logo-tile hasimg" style="translate: -7.344cqw 0.556cqh"><img src="assets/logos/canva.svg" alt="Canva" onload="this.closest('.logo-tile').classList.add('hasimg')" onerror="this.remove()" data-edit="Logo: Canva" data-edit-id="logo:-canva" class=""><span class="logo-fallback">Canva</span></div>
     </div>
   
-  <div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 220; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div></section>
+  <div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 220; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div><div class="skills3"><div><img src="assets/logos/higgsfield.svg" alt=""><span>Higgsfield</span></div><div><img src="assets/logos/magnific.svg" alt=""><span>Magnific</span></div></div>
+  </section>
 
   <!-- CONTACT -->
   <section class="panel contact" id="contact" style="">
     <div class="big" data-edit="Contact heading" data-edit-id="contact-heading" style="font-style: italic;">Let's build something together</div>
     <div class="rows">
-      <div class="r"><span data-edit="span · Email" data-edit-id="span-·-email" class="">Email</span><a href="mailto:yassenelkhatib0q@gmail.com" data-edit="a · yassenelkhatib" data-edit-id="a-·-yassenelkhatib" style="translate: -0.260cqw" class="">yassenelkhatib0q@gmail.com</a></div>
-      <div class="r"><span>Phone</span><a href="tel:+201101951744" dir="ltr" data-edit="a · +20 110 195" data-edit-id="a-·-+20-110-195-17" style="translate: -0.260cqw">+20 110 195 1744</a></div>
-      <div class="r"><span>Behance</span><a href="https://behance.net/Yassen-El-Khatib" target="_blank" rel="noopener" data-edit="a · behance.net/ya" data-edit-id="a-·-behance.net/ya" style="translate: -0.260cqw">behance.net/Yassen-El-Khatib</a></div>
-      <div class="r"><span>LinkedIn</span><a href="https://linkedin.com/in/yassen-el-khatib" target="_blank" rel="noopener" data-edit="a · linkedin.com/i" data-edit-id="a-·-linkedin.com/i" style="translate: -0.260cqw" class="">linkedin.com/in/yassen-el-khatib</a></div>
+      <div class="r"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yassenelkhatib0q@gmail.com" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-gmail.svg" alt="Gmail" title="Gmail"><span>Gmail</span></a></div>
+      <div class="r"><a href="https://wa.me/Yassen_El_Khatip" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-whatsapp.svg" alt="WhatsApp" title="WhatsApp"><span>WhatsApp</span></a></div>
+      <div class="r"><a href="https://behance.net/Yassen-El-Khatib" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-behance.svg" alt="Behance" title="Behance"><span>Behance</span></a></div>
+      <div class="r"><a href="https://linkedin.com/in/yassen-el-khatib" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-linkedin.svg" alt="LinkedIn" title="LinkedIn"><span>LinkedIn</span></a></div>
     </div>
   
   <div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 110; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div><div class="baked-layer" style="background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='2.05' numOctaves='2' stitchTiles='stitch'/&gt;&lt;feColorMatrix type='saturate' values='0'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/&gt;&lt;/svg&gt;&quot;); background-size: 140px 140px; width: 100%; height: 100%; left: 0px; top: 0px; opacity: 0.9; mix-blend-mode: screen; z-index: 210; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px;"></div></section>
 
-<img src="/assets/baked/layer-10.jpg" class="baked-layer" style="width: 46.354cqw; height: auto; left: 26.562cqw; top: -4.479cqw; opacity: 0.2; mix-blend-mode: darken; z-index: 10; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation"><!-- 4 between-panel red film overlays removed per Yassen request (layers 11-18). --><img src="/test/assets/retro/star-marilyn.jpg" class="baked-layer retro card" style="left: 5cqw; top: 7.5cqw; width: 12cqw; transform: rotate(-6deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-drink-coke.jpg" class="baked-layer retro card" style="left: 8cqw; top: 28cqw; width: 13cqw; transform: rotate(5deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-coke-red.png" class="baked-layer retro cut" style="left: 27cqw; top: 40cqw; width: 9cqw; transform: rotate(-10deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-pepsi-drink.png" class="baked-layer retro cut" style="left: 40cqw; top: 42.5cqw; width: 8cqw; transform: rotate(8deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-coke-old.png" class="baked-layer retro cut" style="left: 64cqw; top: 39.5cqw; width: 10cqw; transform: rotate(6deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-have-pepsi.jpg" class="baked-layer retro card" style="left: 78cqw; top: 8cqw; width: 12cqw; transform: rotate(5deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/star-rita.jpg" class="baked-layer retro card" style="left: 107cqw; top: 7.5cqw; width: 10cqw; transform: rotate(-5deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/motorola.jpg" class="baked-layer retro card" style="left: 106.5cqw; top: 31cqw; width: 11cqw; transform: rotate(4deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/star-liz.jpg" class="baked-layer retro card" style="left: 183cqw; top: 7.5cqw; width: 9.5cqw; transform: rotate(6deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/girl-coke.png" class="baked-layer retro cut" style="left: 178cqw; top: 31cqw; width: 14cqw; transform: rotate(0deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-coke-drink.png" class="baked-layer retro cut" style="left: 148cqw; top: 41cqw; width: 8.5cqw; transform: rotate(-8deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-calendar.jpg" class="baked-layer retro card" style="left: 213cqw; top: 31cqw; width: 17cqw; transform: rotate(-4deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/car-1951.jpg" class="baked-layer retro card" style="left: 233cqw; top: 34cqw; width: 20cqw; transform: rotate(3deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-nuka.jpg" class="baked-layer retro card" style="left: 256cqw; top: 30cqw; width: 11.4cqw; transform: rotate(-3deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-orange.jpg" class="baked-layer retro card" style="left: 272cqw; top: 31cqw; width: 12cqw; transform: rotate(4deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/star-hedy.jpg" class="baked-layer retro card" style="left: 310cqw; top: 8cqw; width: 9.5cqw; transform: rotate(-6deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/girl-shake.png" class="baked-layer retro cut" style="left: 310cqw; top: 29cqw; width: 12.4cqw; transform: rotate(0deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-pepsi.png" class="baked-layer retro cut" style="left: 343cqw; top: 42cqw; width: 8cqw; transform: rotate(-6deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/ad-nuka-family.jpg" class="baked-layer retro card" style="left: 377cqw; top: 29cqw; width: 12.5cqw; transform: rotate(4deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-pepsi-ice.png" class="baked-layer retro cut" style="left: 380cqw; top: 9cqw; width: 9.5cqw; transform: rotate(10deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/coke-pause.jpg" class="baked-layer retro card" style="left: 409cqw; top: 30cqw; width: 12cqw; transform: rotate(-5deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/cap-coke-white.png" class="baked-layer retro cut" style="left: 449cqw; top: 41.5cqw; width: 8.5cqw; transform: rotate(8deg); z-index: 105" alt="" role="presentation"><img src="/test/assets/retro/pepsi-pete.jpg" class="baked-layer retro card" style="left: 476cqw; top: 24cqw; width: 15cqw; transform: rotate(4deg); z-index: 105" alt="" role="presentation"></div></div></div>
+<img src="/assets/baked/layer-11.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 86.875cqw; top: 2.552cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(3deg); z-index: 200; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-12.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 175.729cqw; top: 4.375cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(-6deg) scaleX(-1); z-index: 190; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-13.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 284.479cqw; top: 3.594cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(6deg); z-index: 160; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-14.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 374.115cqw; top: 3.073cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(-6deg) scaleX(-1); z-index: 150; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-15.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 87.188cqw; top: -1.823cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(6deg); z-index: 140; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-16.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 85.938cqw; top: -1.093cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(3deg); z-index: 180; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-17.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 174.792cqw; top: -0.989cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(-6deg) scaleX(-1); z-index: 170; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation">
+<img src="/assets/baked/layer-18.jpg" class="baked-layer" style="width: 38.229cqw; height: auto; left: 283.594cqw; top: -1.614cqw; opacity: 1; mix-blend-mode: darken; transform: rotate(6deg); z-index: 130; pointer-events: none; position: absolute; max-width: none; min-width: 0px; margin: 0px" alt="" role="presentation"><img src="/test/assets/retro/star-marilyn.jpg" class="baked-layer retro card" style="left: 6cqw; top: 11cqw; width: 16cqw; transform: rotate(-5deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/cap-coke-old.png" class="baked-layer retro cut" style="left: 74cqw; top: 13cqw; width: 16cqw; transform: rotate(8deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/star-rita.jpg" class="baked-layer retro card" style="left: 108cqw; top: 8cqw; width: 10.5cqw; transform: rotate(-5deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/girl-coke.png" class="baked-layer retro cut" style="left: 182cqw; top: 25cqw; width: 18.4cqw; transform: rotate(0deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/cap-pepsi-drink.png" class="baked-layer retro cut" style="left: 119cqw; top: 39cqw; width: 11cqw; transform: rotate(-9deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/ad-nuka-family.jpg" class="baked-layer retro card" style="left: 306cqw; top: 19cqw; width: 16cqw; transform: rotate(-4deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/cap-pepsi-ice.png" class="baked-layer retro cut" style="left: 379cqw; top: 8.5cqw; width: 10.5cqw; transform: rotate(10deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/ad-drink-coke.jpg" class="baked-layer retro card" style="left: 408cqw; top: 23cqw; width: 17cqw; transform: rotate(-4deg); z-index: 100" alt="" role="presentation"><img src="/test/assets/retro/ad-have-pepsi.jpg" class="baked-layer retro card" style="left: 478cqw; top: 23cqw; width: 16cqw; transform: rotate(5deg); z-index: 100" alt="" role="presentation"></div></div></div>
 
 </div></div></div>
 
@@ -839,6 +986,8 @@
     depi:{ title:'Diploma — Digital Egypt Pioneers Initiative (DEPI)', story:'The DEPI diploma took my understanding of animation to a deeper level. I worked inside a team where we coordinated down to the smallest detail, and I was responsible for animation and motion on the graduation project. I learned how to actually animate characters and make my videos more refined and on-point, and I came out with a noticeable jump in my level. A standout experience that combined learning, teamwork and real delivery.', items:['Group motion-graphics project with a structured production pipeline.','Took part in idea development, execution and final delivery.'] },
   };
   // second click on the logo inside the modal -> open the company site (new tab). JAD has no link yet.
+  Object.assign(EXP, {"truted":{"title":"Video Editor — TruTed","story":"Shots from different videos I worked on with TruTed. AI-made films, 3D scenes built in Blender, and editing: from the first shot to the final look.<span class=\"m-tags\" dir=\"ltr\"><b>Cinematic AI Videos<\/b><b>Blender 3D<\/b><b>Motion Graphics<\/b><\/span>"},"allthings":{"title":"Video Editor — AllThings+‎","story":"Shots from different videos I worked on with AllThings+: food ads, 3D cartoon characters and cinematic scenes, made with AI and editing.<span class=\"m-tags\" dir=\"ltr\"><b>Cinematic AI Videos<\/b><b>3D Characters<\/b><b>Food Ads<\/b><\/span>"}});
+  const THREE = {"truted":["/assets/videos/work-truted-1.mp4?v=16","/assets/videos/work-truted-2.mp4?v=16","/assets/videos/work-truted-3.mp4?v=16","/assets/videos/work-truted-4.mp4?v=16","/assets/videos/work-truted-5.mp4?v=16"],"allthings":["/assets/videos/work-allthings-1.mp4?v=16","/assets/videos/work-allthings-2.mp4?v=16","/assets/videos/work-allthings-3.mp4?v=16","/assets/videos/work-allthings-4.mp4?v=16"]};
   const LINKS = {
     alx:'https://www.alxafrica.com/',
     enactus:'https://enactusegypt.org/',
@@ -859,6 +1008,8 @@
   let clone = null, srcTile = null, busy = false, cloneScale = 1;
 
   function fill(d){ mt.textContent = d.title; ml.innerHTML = d.story ? ('<p class="m-story">' + d.story + '</p>') : d.items.map(i => '<li>'+i+'</li>').join(''); }
+  var FRAMES = {"truted":[["t-en-c","--r:0.4789;--t:5.96%;--e:11.7%;--b:5.18%;--l:10.95%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-b","--r:0.4789;--t:5.43%;--e:11.31%;--b:5.7%;--l:11.31%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-g","--r:0.4789;--t:8.78%;--e:11.31%;--b:8.32%;--l:11.31%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-j","--r:0.4789;--t:7.56%;--e:11.27%;--b:5.42%;--l:11.38%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"allthings":[["t-en-h","--r:0.4789;--t:6.88%;--e:11.32%;--b:5.52%;--l:11.32%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-e","--r:0.4789;--t:7.33%;--e:11.31%;--b:6.9%;--l:11.31%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-f","--r:0.4789;--t:6.02%;--e:11.37%;--b:6.21%;--l:11.27%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-en-w","--r:0.4789;--t:5.5%;--e:11.31%;--b:5.5%;--l:11.31%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"alx":[["en-a","--r:0.751;--t:12.17%;--e:15.95%;--b:12.28%;--l:15.95%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"enactus":[["en-k","--r:0.764;--t:13.83%;--e:19.2%;--b:14.97%;--l:19.47%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"jad":[["en-m","--r:0.669;--t:10.49%;--e:15.15%;--b:9.87%;--l:14.99%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"jade":[["en-x","--r:1.55;--t:15.8%;--e:11.4%;--b:15.64%;--l:11.3%;--mt:2.5%;--mb:2.5%;--ms:4%"]]}; function framed(k, i){ var f = (FRAMES[k] || FRAMES.alx)[i || 0]; return { css:f[1], html:'<i class="hole"><i class="wm c"></i><i class="wm t"></i><i class="wm b"></i></i><img class="fm" alt="" src="/test/assets/frames/' + f[0] + '.webp?v=5">' }; }
+  function dress(w, k, i){ const f = framed(k, i); w.style.cssText += f.css; w.insertAdjacentHTML('beforeend', f.html); }
   function makeVid(v){
     const vid = document.createElement('video');
     vid.src = v; vid.muted = true; vid.loop = true; vid.autoplay = true; vid.setAttribute('playsinline',''); vid.setAttribute('preload','auto');
@@ -866,6 +1017,18 @@
   }
   function fillMedia(k){
     clearMedia();
+    if (THREE[k] && THREE[k].length) {                       // three montages side by side
+      mRight.classList.add('has-video'); modal.classList.add('vleft', 'lay-three'); modal.classList.toggle('lay-four', THREE[k].length >= 4);
+      const three = document.createElement('div'); three.className = 'm-three';
+      THREE[k].slice(0, 4).forEach(function(src, i){
+        const w = document.createElement('div'); w.className = 'm-video ' + k;
+        const v = makeVid(src); v.poster = src.replace('.mp4', '.jpg');
+        const g = document.createElement('span'); g.className = 'm-grain';
+        w.appendChild(v); w.appendChild(g); dress(w, k, i); three.appendChild(w);
+        const p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+      });
+      mRight.appendChild(three); return;
+    }
     const v = VIDS[k];
     if (!v) { mRight.classList.remove('has-video'); return; }   // no clip -> keep placeholder
     mRight.classList.add('has-video');
@@ -874,10 +1037,13 @@
     const wrap = document.createElement('div'); wrap.className = 'm-video ' + k;
     const vid = makeVid(v);
     const grain = document.createElement('span'); grain.className = 'm-grain';
-    wrap.appendChild(vid); wrap.appendChild(grain); mRight.appendChild(wrap);
+    wrap.appendChild(vid); wrap.appendChild(grain); dress(wrap, k, 0); mRight.appendChild(wrap);
     if (vid.play) { const p = vid.play(); if (p && p.catch) p.catch(()=>{}); }
   }
   function clearMedia(){
+    modal.classList.remove('lay-three', 'lay-four');
+    const t3 = mRight.querySelector('.m-three');
+    if (t3) { t3.querySelectorAll('video').forEach(function(v){ try { v.pause(); } catch(e){} v.removeAttribute('src'); v.load(); }); t3.remove(); }
     modal.classList.remove('vleft', 'lay-alx', 'lay-jade');
     mRight.classList.remove('has-video');
     const w = mRight.querySelector('.m-video');
@@ -1061,7 +1227,7 @@ window.addEventListener('message', function(e){
     '/assets/music/radio-shadow-en.mp3',
     '/assets/music/radio-sunset-en.mp3',
     '/assets/music/music-en-1.mp3',
-    '/assets/music/music-en-2.mp3'
+    '/assets/music/music-en-2.mp3?v=2'
   ];
   const audio  = document.getElementById('yxAudio');
   const toggle = document.getElementById('yxMusicToggle');
@@ -1094,14 +1260,22 @@ window.addEventListener('message', function(e){
     const wasPlaying = !audio.paused;
     audio.src = TRACKS[idx];
     audio.loop = true;
-    if (wasPlaying || !userPaused) {
-      audio.play().then(() => _setPlayingClass(true)).catch(()=>{});
-    }
+    audio.play().then(() => { userPaused = false; _setPlayingClass(true); }).catch(()=>{});
   });
 
   // Sync state if audio events fire externally (e.g., autoplay policy unblock)
+  let bad = 0;
+  audio.addEventListener('error', () => { if (++bad < TRACKS.length) sw.click(); });
+  audio.addEventListener('playing', () => { bad = 0; });
   audio.addEventListener('play',  () => _setPlayingClass(true));
   audio.addEventListener('pause', () => _setPlayingClass(false));
 })();
 </script>
-</body></html>
+<script>
+(function(){ setInterval(function(){
+  var m=document.getElementById('modal'), c=document.querySelector('body > .logo-tile'), s=document.getElementById('m-logoslot');
+  if(!m||!c||!s||!m.classList.contains('open')||(window.gsap&&gsap.isTweening(c))) return;
+  var r=s.getBoundingClientRect(); if(!r.width) return;
+  c.style.left=r.left+'px'; c.style.top=r.top+'px'; c.style.width=r.width+'px'; c.style.height=r.height+'px';
+},60); })();
+</script></body></html>

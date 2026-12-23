@@ -16,6 +16,39 @@
     src: url('/assets/fonts/NTPanoramaNaskh-Regular.otf') format('opentype');
     font-display: swap;
   }
+
+  .m-tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; direction:ltr; }
+  .m-tags b{ font:600 11px/1 'Inter','Segoe UI',Arial,sans-serif; white-space:nowrap; color:#f0e2c6; background:#8f2f28; border-radius:3px; padding:6px 8px; }
+  .popup-three{ display:none; flex-wrap:wrap; justify-content:center; gap:8px; padding:58px 14px 4px; direction:ltr; }
+  .popup-three.low{ padding:4px 14px 26px; }
+  .popup-three video{ flex:0 0 auto; width:calc(50% - 4px); max-width:190px; aspect-ratio:9/16; object-fit:cover; background:#1a1510; border:2px solid #1a1510; border-radius:4px; filter:sepia(.3) saturate(1.1); }
+  .popup-three video.wide{ width:100%; max-width:388px; aspect-ratio:5/4; }
+  .popup-card.three .popup-three{ display:flex; }
+  .popup-card.three{ padding-top:0 !important; }
+/* even logos */
+  .logo-tile[data-key="truted"] img{ width:92px; max-width:100%; }
+  .logo-tile[data-key="allthings"] img{ width:72px; max-width:100%; }
+  .logo-tile[data-key="alx"] img{ width:70px; max-width:100%; }
+  .logo-tile[data-key="enactus"] img{ width:66px; max-width:100%; }
+  .logo-tile[data-key="jade"] img{ width:74px; max-width:100%; }
+  .logo-tile[data-key="jad"] img{ width:84px; max-width:100%; }
+  .logo-tile[data-key="depi"] img{ width:60px; max-width:100%; }
+
+  /* frames */
+  .wm{ position:absolute; z-index:4; pointer-events:none; aspect-ratio:982/128; background:url('/test/assets/frames/yassen.png?v=5') center/contain no-repeat; filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)); }
+  .wm.c{ left:16%; width:68%; top:50%; transform:translateY(-50%); opacity:.42; }
+  .hole{ position:absolute; z-index:3; inset:var(--t) var(--e) var(--b) var(--l); pointer-events:none; overflow:hidden; }
+  .fm{ position:absolute; z-index:5; inset:0; width:100%; height:100%; max-width:none; display:block; pointer-events:none; filter:drop-shadow(0 5px 9px rgba(26,21,16,.45)); }
+  .jade .wm.c, .layout-landscape .popup-video-wrap .wm.c{ opacity:.24; }
+  .wm.t{ right:var(--ms,4%); top:var(--mt,2.5%); width:36%; opacity:.85; }
+  .wm.b{ left:var(--ms,4%); bottom:var(--mb,2.5%); width:36%; opacity:.85; }
+  .popup-video-wrap.fr, .fr{ position:relative; box-sizing:border-box; border:none; background:none; box-shadow:none; overflow:visible; border-radius:0; aspect-ratio:var(--r); }
+  .popup-card .fr video, .popup-card.layout-landscape .popup-video-wrap.fr video{ position:absolute; left:var(--l); top:var(--t); width:calc(100% - var(--l) - var(--e)) !important; height:calc(100% - var(--t) - var(--b)) !important; max-width:none !important; max-height:none !important; aspect-ratio:auto; object-fit:cover; border:none; border-radius:0; display:block; filter:sepia(.36) saturate(1.12) contrast(1.07) brightness(.99) !important; }
+  .popup-three{ align-items:center; }
+  .popup-three .fr{ flex:0 0 auto; width:calc(50% - 4px); max-width:200px; } .popup-three .fr.big{ width:100%; max-width:388px; }
+  .popup-card .popup-video-wrap.fr, .popup-card.layout-landscape .popup-video-wrap.fr{ aspect-ratio:var(--r); height:auto; }
+  .popup-card:not(.layout-landscape) .popup-video-wrap.fr{ width:min(86%, 330px); margin-left:auto; margin-right:auto; }
+  .fr .hole::before{ content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(255,240,205,0) 52%, rgba(58,32,12,.34) 100%), linear-gradient(rgba(214,160,84,.13), rgba(120,66,26,.13)); mix-blend-mode:multiply; }
 </style>
 
 <style>
@@ -381,6 +414,26 @@
   }
 
   audio { display: none; }
+
+  @media(min-width:769px){
+    #contact .rows{ width:auto !important; max-width:none !important; display:flex; justify-content:center; gap:1.7cqw; margin-top:3.6cqw; direction:ltr; position:relative; z-index:215 !important; }
+    /* the script letters sit off-centre inside their box: move the ink to the true middle, above the logos */
+    #contact .big{ position:relative; z-index:300; left:0cqw; }
+    /* English posters above the washing grain; the two Arabic photos stay faint, he asked for that */
+    
+    #contact .rows .r{ display:block; border:0; padding:0; }
+    #contact .rows .r a{ display:block; border:0; }
+    #contact .rows .r a img{ width:6.6cqw; height:auto; display:block; opacity:.9; transition:transform .25s ease; }
+    #contact .rows .r a:hover img, #contact .rows .r a:focus-visible img{ transform:scale(1.16) translateY(-0.417cqw); }
+    #contact .rows .r a span{ display:none; }
+  }
+  @media(max-width:768px){
+    .contact-list, #contact .rows{ display:flex !important; flex-direction:row !important; justify-content:space-between; gap:10px !important; direction:ltr; }
+    .contact-list .r, #contact .rows .r{ display:block !important; flex:1 1 0; min-width:0; border:0 !important; padding:0 !important; }
+    .contact-list .r a, #contact .rows .r a{ display:flex; flex-direction:column; align-items:center; gap:8px; border:0; }
+    .contact-list .r a img, #contact .rows .r a img{ width:100%; max-width:64px; height:auto; }
+    .contact-list .r a span, #contact .rows .r a span{ font-size:12px !important; letter-spacing:0 !important; text-transform:none !important; color:var(--ink); }
+  }
 </style>
 </head>
 <body>
@@ -430,6 +483,14 @@
   <div class="tap-hint">اضغط علي اي لوجو لمعرفه التفاصيل</div>
 
   <div class="logo-grid" id="expGrid">
+  <button class="logo-tile" data-key="truted" type="button">
+      <img src="/test/assets/logos/truted.png" alt="TruTed">
+      <span class="lt-name">TruTed</span>
+    </button>
+  <button class="logo-tile" data-key="allthings" type="button">
+      <img src="/test/assets/logos/allthings.svg" alt="AllThings+‎">
+      <span class="lt-name">AllThings+‎</span>
+    </button>
     <button class="logo-tile" data-key="alx" type="button">
       <img src="/test/assets/logos/alx.png" alt="ALX Arabia">
       <span class="lt-name">ALX Arabia</span>
@@ -459,9 +520,10 @@
 <div class="popup-overlay" id="popup" aria-hidden="true">
   <div class="popup-card" id="popupCard">
     <button class="popup-close" id="popupClose" type="button" aria-label="إغلاق">✕</button>
-    <div class="popup-video-wrap" id="popupVideoWrap">
+    <div class="popup-video-wrap fr" id="popupVideoWrap"><span id="oneFrame"></span>
       <video id="popupVideo" autoplay muted loop playsinline preload="metadata"></video>
     </div>
+    <div class="popup-three" id="popupThree"></div>
     <div class="popup-info">
       <img class="popup-logo" id="popupLogo" src="" alt="">
       <div class="popup-text">
@@ -471,6 +533,7 @@
         <a class="popup-link" id="popupLink" href="#" target="_blank" rel="noopener" style="display:none">اعرض ←</a>
       </div>
     </div>
+    <div class="popup-three low" id="popupThreeLow"></div>
   </div>
 </div>
 
@@ -484,28 +547,18 @@
     <div class="skill"><img src="/test/assets/logos/blender.svg" alt="Blender"><span>Blender</span></div>
     <div class="skill"><img src="/test/assets/logos/capcut.png" alt="CapCut"><span>CapCut</span></div>
     <div class="skill"><img src="/test/assets/logos/canva.svg" alt="Canva"><span>Canva</span></div>
+    <div class="skill"><img src="/test/assets/logos/higgsfield.svg" alt="Higgsfield"><span>Higgsfield</span></div>
+    <div class="skill"><img src="/test/assets/logos/magnific.svg" alt="Magnific"><span>Magnific</span></div>
   </div>
 </section>
 
 <section class="section">
   <h2>هَيَا نَبْنِي شَيْئاً مَعاً</h2>
   <div class="contact-list">
-    <div class="r">
-      <span>البريد</span>
-      <a href="mailto:yassenelkhatib0q@gmail.com">yassenelkhatib0q@gmail.com</a>
-    </div>
-    <div class="r">
-      <span>الهاتف</span>
-      <a href="tel:+201101951744">+20 110 195 1744</a>
-    </div>
-    <div class="r">
-      <span>Behance</span>
-      <a href="https://behance.net/Yassen-El-Khatib" target="_blank" rel="noopener">behance.net/Yassen-El-Khatib</a>
-    </div>
-    <div class="r">
-      <span>LinkedIn</span>
-      <a href="https://linkedin.com/in/yassen-el-khatib" target="_blank" rel="noopener">linkedin.com/in/yassen-el-khatib</a>
-    </div>
+      <div class="r"><a href="mailto:yassenelkhatib0q@gmail.com"><img src="/test/assets/logos/tc-gmail.svg" alt="جيميل" title="جيميل"><span>جيميل</span></a></div>
+      <div class="r"><a href="https://wa.me/Yassen_El_Khatip" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-whatsapp.svg" alt="واتساب" title="واتساب"><span>واتساب</span></a></div>
+      <div class="r"><a href="https://behance.net/Yassen-El-Khatib" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-behance.svg" alt="بيهانس" title="بيهانس"><span>بيهانس</span></a></div>
+      <div class="r"><a href="https://linkedin.com/in/yassen-el-khatib" target="_blank" rel="noopener"><img src="/test/assets/logos/tc-linkedin.svg" alt="لينكدإن" title="لينكدإن"><span>لينكدإن</span></a></div>
   </div>
 </section>
 
@@ -570,6 +623,7 @@
       story: 'دبلومة DEPI نقلت فهمي للأنيميشن إلى مستوى أعمق. عملتُ ضمن فريق نُنسّق فيه معًا حتى أدقّ التفاصيل، وكنتُ المسؤول عن التحريك والحركة في مشروع التخرّج. تجربةٌ مميّزة جمعت بين التعلّم والعمل الجماعي والتنفيذ.'
     }
   };
+  Object.assign(PROJECTS, {"truted":{"title":"TruTed","role":"محرّر فيديو","logo":"/test/assets/logos/truted.png","video":null,"three":["/assets/videos/work-truted-1.mp4?v=16","/assets/videos/work-truted-2.mp4?v=16","/assets/videos/work-truted-3.mp4?v=16","/assets/videos/work-truted-4.mp4?v=16","/assets/videos/work-truted-5.mp4?v=16"],"landscape":false,"link":null,"story":"لقطاتٌ من فيديوهاتٍ مختلفة اشتغلتُ عليها مع TruTed. أعمالٌ بالذكاء الاصطناعي، ومشاهد ثلاثية الأبعاد ببرنامج Blender، ومونتاج: من اللقطة الأولى حتى الشكل النهائي.","tags":"<span class=\"m-tags\" dir=\"ltr\"><b>Cinematic AI Videos<\/b><b>Blender 3D<\/b><b>Motion Graphics<\/b><\/span>"},"allthings":{"title":"AllThings+‎","role":"محرّر فيديو","logo":"/test/assets/logos/allthings.svg","video":null,"three":["/assets/videos/work-allthings-1.mp4?v=16","/assets/videos/work-allthings-2.mp4?v=16","/assets/videos/work-allthings-3.mp4?v=16","/assets/videos/work-allthings-4.mp4?v=16"],"landscape":false,"link":null,"story":"لقطاتٌ من فيديوهاتٍ مختلفة اشتغلتُ عليها مع AllThings+‎: إعلانات طعام، وشخصيات كرتون ثلاثية الأبعاد، ومشاهد سينمائية، كلّها بالذكاء الاصطناعي والمونتاج.","tags":"<span class=\"m-tags\" dir=\"ltr\"><b>Cinematic AI Videos<\/b><b>3D Characters<\/b><b>Food Ads<\/b><\/span>"}});
 
   const grid    = document.getElementById('expGrid');
   const popup   = document.getElementById('popup');
@@ -583,17 +637,19 @@
   const pClose  = document.getElementById('popupClose');
   let openKey = null;
 
+  var FRAMES = {"truted":[["t-ar-x","--r:0.4789;--t:5.16%;--e:11.32%;--b:5.25%;--l:11.32%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-i","--r:0.4789;--t:7.04%;--e:11.3%;--b:6.57%;--l:11.3%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-g","--r:0.4789;--t:5.56%;--e:11.32%;--b:5.44%;--l:11.32%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-t","--r:0.4789;--t:6.73%;--e:11.48%;--b:6.35%;--l:11.12%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"allthings":[["t-ar-b","--r:0.4789;--t:5.75%;--e:11.32%;--b:5.75%;--l:11.32%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-y","--r:0.4789;--t:5.28%;--e:11.32%;--b:5.28%;--l:11.32%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-f","--r:0.4789;--t:5.04%;--e:11.3%;--b:5.43%;--l:11.3%;--mt:2.5%;--mb:2.5%;--ms:4%"],["t-ar-z","--r:0.4789;--t:5.12%;--e:11.36%;--b:5.18%;--l:11.24%;--mt:2.5%;--mb:2.5%;--ms:4%"]],"alx":[["ar-a","--r:0.666;--t:15.83%;--e:18.03%;--b:10.11%;--l:18.18%;--mt:29%;--mb:17%;--ms:17%"]],"enactus":[["ar-k","--r:0.676;--t:9.26%;--e:15.61%;--b:9.68%;--l:15.61%;--mt:19%;--mb:19%;--ms:14%"]],"jad":[["ar-c","--r:0.654;--t:7.97%;--e:17.62%;--b:8.92%;--l:17.46%;--mt:21%;--mb:21%;--ms:13%"]],"jade":[["ar-w","--r:1.5;--t:16.85%;--e:13.75%;--b:15.21%;--l:13.59%;--mt:2.5%;--mb:2.5%;--ms:4%"]]}; function framed(k, i){ var f = (FRAMES[k] || FRAMES.alx)[i || 0]; return { css:f[1], html:'<i class="hole"><i class="wm c"></i><i class="wm t"></i><i class="wm b"></i></i><img class="fm" alt="" src="/test/assets/frames/' + f[0] + '.webp?v=5">' }; }
   function openProject(key) {
     const p = PROJECTS[key]; if (!p) return;
     pLogo.src = p.logo; pLogo.alt = p.title;
     pTitle.textContent = p.title;
     pRole.textContent  = p.role;
-    pStory.textContent = p.story;
+    pStory.textContent = p.story; if (p.tags) pStory.insertAdjacentHTML('beforeend', p.tags);
     if (p.link) {
       pLink.href = p.link; pLink.style.display = '';
       pLink.textContent = 'اعرض ' + p.title + ' ←';
     } else { pLink.style.display = 'none'; }
     card.classList.toggle('layout-landscape', !!p.landscape);
+    var of = framed(key, 0), pw = document.getElementById('popupVideoWrap'); pw.style.cssText = of.css; document.getElementById('oneFrame').innerHTML = of.html; var t3 = document.getElementById('popupThree'), t4 = document.getElementById('popupThreeLow'), vs = (p.three || []).slice(0, 4); card.classList.toggle('three', vs.length > 0); [t3, t4].forEach(function(box, i){ box.innerHTML = vs.map(function(v, j){ return (j < 2) !== (i === 0) ? '' : (function(f){ return '<div class="fr' + (j === 4 ? ' big' : '') + '" style="' + f.css + '">' + f.html; })(framed(key, j)) + '<video ' + (j === 4 ? 'class="wide" ' : '') + 'src="' + v + '" poster="' + v.replace('.mp4', '.jpg') + '" autoplay muted loop playsinline></video></div>'; }).join(''); box.querySelectorAll('video').forEach(function(v){ v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function(){}); }); });
     if (p.video) {
       card.classList.remove('no-video');
       pVideo.src = p.video; pVideo.load();
@@ -616,6 +672,7 @@
     document.documentElement.classList.remove('popup-open');
     document.body.classList.remove('popup-open');
     try { pVideo.pause(); } catch(e){}
+    document.getElementById('popupThree').innerHTML = ''; document.getElementById('popupThreeLow').innerHTML = '';
     pVideo.removeAttribute('src'); pVideo.load();
     grid.querySelectorAll('.logo-tile').forEach(t => t.classList.remove('active'));
     openKey = null;
@@ -727,9 +784,12 @@
       cur.pause(); userWantsPlay = false; setPlay(false);
     }
   });
-  sw.addEventListener('click', () => {
+  sw.addEventListener('click', async () => {
+    ensureCtx(); if (actx && actx.state === 'suspended') { try { await actx.resume(); } catch(e){} }
     if (!cur.paused || userWantsPlay) crossfadeToNext();
-    else { curIdx = (curIdx + 1) % TRACKS.length; cur.src = TRACKS[curIdx]; }
+    else { curIdx = (curIdx + 1) % TRACKS.length; cur.src = TRACKS[curIdx];
+      cur.play().then(() => { userWantsPlay = true; setPlay(true); }).catch(()=>{});
+    }
   });
   audioA.addEventListener('play',  () => { if (cur === audioA) setPlay(true); });
   audioB.addEventListener('play',  () => { if (cur === audioB) setPlay(true); });
