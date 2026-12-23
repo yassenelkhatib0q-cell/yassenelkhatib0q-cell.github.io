@@ -437,7 +437,17 @@ if (innerWidth >= 900 && !matchMedia('(pointer: coarse)').matches) for (const f 
   #pf-fullscreen{ display:none; position:fixed; top:14px; right:14px; z-index:70; width:36px; height:36px; border-radius:999px; border:1.5px solid rgba(232,220,196,.5); background:rgba(10,7,16,.85); color:#e8dcc4; font-size:16px; line-height:1; cursor:pointer; -webkit-tap-highlight-color: transparent; padding:0; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
   html.landscape-mobile #pf-fullscreen { display: flex; align-items: center; justify-content: center; }
   #pf-fullscreen:active { transform: scale(0.92); }
-  #pf-back:hover{ background:#e8dcc4; color:#0a0710; }
+  .pf-btn:hover{ background:#e8dcc4 !important; color:#0a0710 !important; }
+  #pf-home{ position:fixed; bottom:18px; left:18px; z-index:60; width:48px; height:48px; border-radius:999px; border:2px solid rgba(232,220,196,.5); background:rgba(10,7,16,.85); color:#e8dcc4; display:grid; place-items:center; cursor:pointer; }
+  .pf-btn{ top:calc(6vh - 24px); opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s, background .2s, color .2s; }
+  #pf-back{ top:calc(6vh - 24px) !important; } #pf-home{ top:auto; bottom:calc(6vh - 24px) !important; }
+  html.pf-in:not(.pf-pop) .pf-btn{ opacity:1; visibility:visible; }
+  .cinema-bar{ transition:transform .7s cubic-bezier(.65,0,.2,1); }
+  .cinema-bar{ will-change:transform; }
+  #crt-overlay, #film-dust{ transition:clip-path 0s .7s; }   /* switches in one step behind the black bars: sliding it redraws the grain every frame */
+  html.pf-pop .cinema-bar.top{ transform:translateY(calc(-100% - 30px)); }
+  html.pf-pop .cinema-bar.bottom{ transform:translateY(calc(100% + 30px)); }
+  html.pf-pop #crt-overlay, html.pf-pop #film-dust{ clip-path:inset(0); transition-delay:0s; }
   #portfolio-nav { position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:24px 5vw; background:rgba(10,7,16,.95); border-bottom:1px solid rgba(232,220,196,.08); }
   .brand-mark { font-family:'Fraunces',serif; font-style:italic; font-size:18px; color:#e8dcc4; }
   .nav-links { display:flex; gap:28px; }
@@ -738,12 +748,13 @@ if (innerWidth >= 900 && !matchMedia('(pointer: coarse)').matches) for (const f 
   </div>
 </div>
 
+<button id="pf-back" class="pf-btn" type="button" aria-label="back" title="back">↩</button>
+<button id="pf-home" class="pf-btn" type="button" aria-label="start" title="start"><svg viewBox="0 0 30 30" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8 L6 3"/><path d="M15 8 L19 3"/><rect x="3" y="8" width="17" height="15" rx="2"/><rect x="6" y="11" width="11" height="9" rx="1"/><circle cx="23.5" cy="12.5" r="1.2"/><circle cx="23.5" cy="16.5" r="1.2"/></svg></button>
 <div id="portfolio-shell">
   <!-- PERF: BOTH portfolio iframes preloaded so language flip is instant (no reload, no first-paint jank).
        The inactive one is opacity:0 + pointer-events:none, on top is whichever matches currentLang. -->
   <iframe id="pf-frame" title="Portfolio" referrerpolicy="no-referrer" allowfullscreen allow="fullscreen; autoplay; encrypted-media" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>
   <iframe id="pf-frame-alt" title="Portfolio (alt language)" referrerpolicy="no-referrer" allowfullscreen allow="fullscreen; autoplay; encrypted-media" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0710;display:block;opacity:0;pointer-events:none"></iframe>
-  <button id="pf-back" type="button" aria-label="back" title="back">↩</button>
   <div class="portfolio-old" style="display:none">
   <nav id="portfolio-nav">
     <div class="brand-mark" data-i18n="brand">YASSEN / SIGNAL STUDIO</div>
@@ -2916,6 +2927,7 @@ const pfBack  = document.getElementById('pf-back');
 function exitTv() {
   if (!window._pfLocked) return;
   window._pfLocked = false;
+  document.documentElement.classList.remove('pf-in', 'pf-pop');
   // CRITICAL: prevent the race where updateCRTTransition sees scrollY still above lockProgress
   // on the very next frame and re-locks the TV (which freezes the renderer for the rest of the
   // exit because animate() bails on _pfLocked). The flag is cleared when the tick completes.
@@ -3013,7 +3025,7 @@ function attachScrollUpExit(frameElOpt) {
 // Cache-bust the portfolio iframe so phones that previously visited (and cached
 // the old @media-mobile version that flipped the layout vertical) pick up the
 // new -tv files. Bump this string whenever EN-P-tv / index-h-1-tv change.
-const _PF_CACHE_BUST = 'v=a3e60df314';
+const _PF_CACHE_BUST = 'v=db607c0e09';
 function portfolioSrcForLang(lang) {
   const base = (lang === 'en') ? '/test/EN-P-tv.html' : '/test/index-h-1-tv.html';
   // Pass &mobile3d=1 when the parent is in landscape-mobile mode so the iframe
@@ -3067,6 +3079,14 @@ function syncIframeToLang() {
   // scrolls into the TV, so doing it on every language flip while still in the room is wasted.
 }
 if (pfBack) pfBack.addEventListener('click', exitTv);
+const _activeFrameEl = () => window.activePortfolioFrame || pfFrame;
+document.getElementById('pf-home').addEventListener('click', () => {
+  try { _activeFrameEl().contentDocument.getElementById('tv-home').click(); _activeFrameEl().contentWindow.focus(); } catch (e) {}
+});
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || e.data.type !== 'yassen:popup' || e.source !== _activeFrameEl().contentWindow) return;
+  document.documentElement.classList.toggle('pf-pop', !!e.data.open);
+});
 
 // Fullscreen toggle (mobile-3d only). Toggles browser fullscreen on the document.
 // Class .pf-active on html shows the button via CSS once the user has entered the
@@ -3227,7 +3247,7 @@ function updateCRTTransition(progress) {
     // PERF: only call when the boolean actually FLIPS (was called every frame). setMusicMuffled
     // had an internal no-op guard but the call itself + the AudioContext suspended-check inside
     // accumulated tiny stalls during scroll. Now: zero work per frame at rest.
-    if (window._lastPfActive !== pfActive) { window._lastPfActive = pfActive; setMusicMuffled(pfActive); }
+    if (window._lastPfActive !== pfActive) { window._lastPfActive = pfActive; setMusicMuffled(pfActive); document.documentElement.classList.toggle('pf-in', pfActive && !window._exitingTv); if (!pfActive) document.documentElement.classList.remove('pf-pop'); }
     // PERF: tell the iframe when we're in transit so it can DROP mix-blend-mode on its baked
     // grain/film layers (compositor stops re-blending 15+ huge images each frame).
     const inTrans = handoff > 0 && !pfActive;

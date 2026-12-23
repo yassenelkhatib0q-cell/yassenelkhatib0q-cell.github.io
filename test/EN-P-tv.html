@@ -701,7 +701,13 @@
     .contact-list .r a img, #contact .rows .r a img{ width:100%; max-width:64px; height:auto; }
     .contact-list .r a span, #contact .rows .r a span{ font-size:12px !important; letter-spacing:0 !important; text-transform:none !important; color:var(--ink); }
   }
-</style></head>
+</style><style id="yx-skip">
+body .skip-link:not(:focus){left:0 !important;top:-200px !important}
+</style>
+<style id="yx-tvhome">
+#tv-home{visibility:hidden !important}
+</style>
+</head>
 <body>
 
 <!-- TV variant: cinema bars + music controls removed because the 3D site (which
@@ -1069,7 +1075,7 @@
     var link = LINKS[k];
     if (link){ clone.style.cursor='pointer'; clone.title='Visit site ↗'; clone.addEventListener('click', function(){ window.open(link, '_blank', 'noopener'); }); }
     tile.style.visibility = 'hidden'; srcTile = tile;
-    modal.classList.add('open');
+    modal.classList.add('open'); try { if (parent !== window) parent.postMessage({ type: 'yassen:popup', open: true }, location.origin); } catch (e) {}
     document.documentElement.style.overflow = 'hidden';   // lock page scroll while the panel is open
     const sr = slot.getBoundingClientRect();
     const back = modal.querySelector('.backdrop'), box = modal.querySelector('.box');
@@ -1096,7 +1102,7 @@
     }, 1100);
   }
   function close(){
-    if (busy || !modal.classList.contains('open')) return; busy = true;
+    if (busy || !modal.classList.contains('open')) return; busy = true; try { if (parent !== window) parent.postMessage({ type: 'yassen:popup', open: false }, location.origin); } catch (e) {}
     const finish = () => { clearMedia(); if(clone){clone.remove(); clone=null;} if(srcTile)srcTile.style.visibility=''; modal.classList.remove('open'); document.documentElement.style.overflow = ''; if(window.gsap) gsap.set(['#modal .box','#modal .backdrop','#modal .m-desc','#modal .m-right','#modal .close'],{clearProps:'all'}); busy=false; };
     // Null-safe: if close() is called when no openExp() succeeded, just reset and bail.
     if (!srcTile || !window.gsap) { finish(); return; }
